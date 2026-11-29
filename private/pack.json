@@ -1,0 +1,1336 @@
+{
+ "2021": {
+  "popstars": [
+   {
+    "name": "Taylor Swift",
+    "src": "2021-1-taylor-swift.png"
+   },
+   {
+    "name": "Lil Nas X",
+    "src": "2021-2-lil-nas-x.png"
+   },
+   {
+    "name": "Adele",
+    "src": "2021-3-adele.png"
+   },
+   {
+    "name": "Doja Cat",
+    "src": "2021-4-doja-cat.png"
+   },
+   {
+    "name": "The Weeknd",
+    "src": "2021-5-the-weeknd.png"
+   }
+  ]
+ },
+ "2022": {
+  "popstars": [
+   {
+    "name": "Bad Bunny",
+    "src": "2022-1-bad-bunny.png"
+   },
+   {
+    "name": "Harry Styles",
+    "src": "2022-2-harry-styles.png"
+   },
+   {
+    "name": "Taylor Swift",
+    "src": "2022-3-taylor-swift.png"
+   },
+   {
+    "name": "Beyoncé",
+    "src": "2022-4-beyonc-.png"
+   },
+   {
+    "name": "Drake",
+    "src": "2022-5-drake.png"
+   }
+  ]
+ },
+ "2023": {
+  "popstars": [
+   {
+    "name": "Taylor Swift",
+    "src": "2023-1-taylor-swift.png"
+   },
+   {
+    "name": "SZA",
+    "src": "2023-2-sza.png"
+   },
+   {
+    "name": "Beyoncé",
+    "src": "2023-3-beyonc-.png"
+   },
+   {
+    "name": "Ice Spice",
+    "src": "2023-4-ice-spice.png"
+   },
+   {
+    "name": "Morgan Wallen",
+    "src": "2023-5-morgan-wallen.png"
+   }
+  ]
+ },
+ "2024": {
+  "popstars": [
+   {
+    "name": "Kendrick Lamar",
+    "src": "2024-1-kendrick-lamar.png"
+   },
+   {
+    "name": "Sabrina Carpenter",
+    "src": "2024-2-sabrina-carpenter.png"
+   },
+   {
+    "name": "Taylor Swift",
+    "src": "2024-3-taylor-swift.png"
+   },
+   {
+    "name": "Chappell Roan",
+    "src": "2024-4-chappell-roan.png"
+   },
+   {
+    "name": "Charli XCX",
+    "src": "2024-5-charli-xcx.png"
+   }
+  ]
+ },
+ "2025": {
+  "popstars": [
+   {
+    "name": "Bad Bunny",
+    "src": "2025-1-bad-bunny.png"
+   },
+   {
+    "name": "Taylor Swift",
+    "src": "2025-2-taylor-swift.png"
+   },
+   {
+    "name": "Lady Gaga",
+    "src": "2025-3-lady-gaga.png"
+   },
+   {
+    "name": "Kendrick Lamar",
+    "src": "2025-4-kendrick-lamar.png"
+   },
+   {
+    "name": "Sabrina Carpenter",
+    "src": "2025-5-sabrina-carpenter.png"
+   }
+  ]
+ },
+ "2026": {
+  "popstars": [
+   {
+    "name": "Taylor Swift",
+    "src": "2026-1-taylor-swift.png"
+   },
+   {
+    "name": "Bruno Mars",
+    "src": "2026-2-bruno-mars.png"
+   },
+   {
+    "name": "Sabrina Carpenter",
+    "src": "2026-3-sabrina-carpenter.png"
+   },
+   {
+    "name": "Ariana Grande",
+    "src": "2026-4-ariana-grande.png"
+   },
+   {
+    "name": "Olivia Rodrigo",
+    "src": "2026-5-olivia-rodrigo.png"
+   }
+  ]
+ },
+ "facts": [
+  {
+   "year": 2021,
+   "topic": "celebs",
+   "answer": "Elon Musk",
+   "category": "Time Person of the Year",
+   "src": "facts/poy-2021.png",
+   "kind": "face"
+  },
+  {
+   "year": 2021,
+   "topic": "music",
+   "answer": "Taylor Swift",
+   "category": "Top pop star",
+   "src": "facts/star-2021-1.png",
+   "kind": "face"
+  },
+  {
+   "year": 2021,
+   "topic": "music",
+   "answer": "Lil Nas X",
+   "category": "Top pop star",
+   "src": "facts/star-2021-2.png",
+   "kind": "face"
+  },
+  {
+   "year": 2021,
+   "topic": "music",
+   "answer": "Adele",
+   "category": "Top pop star",
+   "src": "facts/star-2021-3.png",
+   "kind": "face"
+  },
+  {
+   "year": 2021,
+   "topic": "music",
+   "answer": "Doja Cat",
+   "category": "Top pop star",
+   "src": "facts/star-2021-4.png",
+   "kind": "face"
+  },
+  {
+   "year": 2021,
+   "topic": "music",
+   "answer": "The Weeknd",
+   "category": "Top pop star",
+   "src": "facts/star-2021-5.png",
+   "kind": "face"
+  },
+  {
+   "year": 2021,
+   "topic": "celebs",
+   "answer": "Joe Biden",
+   "category": "President",
+   "src": "facts/pres-2021.png",
+   "kind": "face"
+  },
+  {
+   "year": 2021,
+   "topic": "sports",
+   "answer": "Buccaneers",
+   "category": "Super Bowl winner",
+   "src": "facts/nfl-tb.png",
+   "kind": "logo"
+  },
+  {
+   "year": 2021,
+   "topic": "sports",
+   "answer": "Bucks",
+   "category": "NBA champion",
+   "src": "facts/nba-mil.png",
+   "kind": "logo"
+  },
+  {
+   "year": 2021,
+   "topic": "sports",
+   "answer": "Braves",
+   "category": "World Series winner",
+   "src": "facts/mlb-atl.png",
+   "kind": "logo"
+  },
+  {
+   "year": 2021,
+   "topic": "sports",
+   "answer": "Lightning",
+   "category": "Stanley Cup winner",
+   "src": "facts/nhl-tb.png",
+   "kind": "logo"
+  },
+  {
+   "year": 2021,
+   "topic": "music",
+   "answer": "The Weeknd",
+   "category": "Super Bowl halftime show",
+   "kind": ""
+  },
+  {
+   "year": 2021,
+   "topic": "sports",
+   "answer": "Tokyo",
+   "category": "Summer Olympics host",
+   "src": "facts/oly-2021.png",
+   "kind": "logo"
+  },
+  {
+   "year": 2021,
+   "topic": "music",
+   "answer": "Levitating",
+   "category": "Billboard year-end #1 song",
+   "src": "facts/song-2021.jpeg",
+   "kind": "cover"
+  },
+  {
+   "year": 2021,
+   "topic": "movies",
+   "answer": "Nomadland",
+   "category": "Best Picture (Oscars held this year)",
+   "src": "facts/pic-2021.jpeg",
+   "kind": "poster"
+  },
+  {
+   "year": 2021,
+   "topic": "movies",
+   "answer": "Sing 2",
+   "category": "Top kids movie",
+   "src": "facts/mov-2021-1.png",
+   "kind": "poster"
+  },
+  {
+   "year": 2021,
+   "topic": "memes",
+   "answer": "Bernie's mittens",
+   "category": "Top meme",
+   "src": "facts/mem-2021-1.jpg",
+   "kind": "meme"
+  },
+  {
+   "year": 2021,
+   "topic": "movies",
+   "answer": "Encanto",
+   "category": "Top kids movie",
+   "src": "facts/mov-2021-2.png",
+   "kind": "poster"
+  },
+  {
+   "year": 2021,
+   "topic": "memes",
+   "answer": "Suez Canal ship",
+   "category": "Top meme",
+   "src": "facts/mem-2021-2.png",
+   "kind": "meme"
+  },
+  {
+   "year": 2021,
+   "topic": "movies",
+   "answer": "Space Jam 2",
+   "category": "Top kids movie",
+   "src": "facts/mov-2021-3.png",
+   "kind": "poster"
+  },
+  {
+   "year": 2021,
+   "topic": "memes",
+   "answer": "Squid Game",
+   "category": "Top meme",
+   "src": "facts/mem-2021-3.png",
+   "kind": "meme"
+  },
+  {
+   "year": 2021,
+   "topic": "movies",
+   "answer": "Boss Baby 2",
+   "category": "Top kids movie",
+   "src": "facts/mov-2021-4.png",
+   "kind": "poster"
+  },
+  {
+   "year": 2021,
+   "topic": "memes",
+   "answer": "Bing Chilling",
+   "category": "Top meme",
+   "src": "facts/mem-2021-4.png",
+   "kind": "meme"
+  },
+  {
+   "year": 2021,
+   "topic": "movies",
+   "answer": "Raya",
+   "category": "Top kids movie",
+   "src": "facts/mov-2021-5.png",
+   "kind": "poster"
+  },
+  {
+   "year": 2021,
+   "topic": "memes",
+   "answer": "Gigachad",
+   "category": "Top meme",
+   "src": "facts/mem-2021-5.jpg",
+   "kind": "meme"
+  },
+  {
+   "year": 2022,
+   "topic": "celebs",
+   "answer": "Volodymyr Zelensky",
+   "category": "Time Person of the Year",
+   "src": "facts/poy-2022.png",
+   "kind": "face"
+  },
+  {
+   "year": 2022,
+   "topic": "music",
+   "answer": "Bad Bunny",
+   "category": "Top pop star",
+   "src": "facts/star-2022-1.png",
+   "kind": "face"
+  },
+  {
+   "year": 2022,
+   "topic": "music",
+   "answer": "Harry Styles",
+   "category": "Top pop star",
+   "src": "facts/star-2022-2.png",
+   "kind": "face"
+  },
+  {
+   "year": 2022,
+   "topic": "music",
+   "answer": "Taylor Swift",
+   "category": "Top pop star",
+   "src": "facts/star-2022-3.png",
+   "kind": "face"
+  },
+  {
+   "year": 2022,
+   "topic": "music",
+   "answer": "Beyoncé",
+   "category": "Top pop star",
+   "src": "facts/star-2022-4.png",
+   "kind": "face"
+  },
+  {
+   "year": 2022,
+   "topic": "music",
+   "answer": "Drake",
+   "category": "Top pop star",
+   "src": "facts/star-2022-5.png",
+   "kind": "face"
+  },
+  {
+   "year": 2022,
+   "topic": "celebs",
+   "answer": "Joe Biden",
+   "category": "President",
+   "src": "facts/pres-2022.png",
+   "kind": "face"
+  },
+  {
+   "year": 2022,
+   "topic": "sports",
+   "answer": "Rams",
+   "category": "Super Bowl winner",
+   "src": "facts/nfl-lar.png",
+   "kind": "logo"
+  },
+  {
+   "year": 2022,
+   "topic": "sports",
+   "answer": "Warriors",
+   "category": "NBA champion",
+   "src": "facts/nba-gs.png",
+   "kind": "logo"
+  },
+  {
+   "year": 2022,
+   "topic": "sports",
+   "answer": "Astros",
+   "category": "World Series winner",
+   "src": "facts/mlb-hou.png",
+   "kind": "logo"
+  },
+  {
+   "year": 2022,
+   "topic": "sports",
+   "answer": "Avalanche",
+   "category": "Stanley Cup winner",
+   "src": "facts/nhl-col.png",
+   "kind": "logo"
+  },
+  {
+   "year": 2022,
+   "topic": "music",
+   "answer": "Dr. Dre & friends",
+   "category": "Super Bowl halftime show",
+   "src": "facts/half-2022.jpg",
+   "kind": "photo"
+  },
+  {
+   "year": 2022,
+   "topic": "sports",
+   "answer": "Argentina",
+   "category": "World Cup winner",
+   "src": "facts/soc_202.png",
+   "kind": "logo"
+  },
+  {
+   "year": 2022,
+   "topic": "sports",
+   "answer": "Beijing",
+   "category": "Winter Olympics host",
+   "src": "facts/oly-2022.png",
+   "kind": "logo"
+  },
+  {
+   "year": 2022,
+   "topic": "music",
+   "answer": "Heat Waves",
+   "category": "Billboard year-end #1 song",
+   "src": "facts/song-2022.png",
+   "kind": "cover"
+  },
+  {
+   "year": 2022,
+   "topic": "movies",
+   "answer": "CODA",
+   "category": "Best Picture (Oscars held this year)",
+   "src": "facts/pic-2022.jpeg",
+   "kind": "poster"
+  },
+  {
+   "year": 2022,
+   "topic": "movies",
+   "answer": "Rise of Gru",
+   "category": "Top kids movie",
+   "src": "facts/mov-2022-1.png",
+   "kind": "poster"
+  },
+  {
+   "year": 2022,
+   "topic": "memes",
+   "answer": "Will Smith slap",
+   "category": "Top meme",
+   "src": "facts/mem-2022-1.png",
+   "kind": "meme"
+  },
+  {
+   "year": 2022,
+   "topic": "movies",
+   "answer": "Sonic 2",
+   "category": "Top kids movie",
+   "src": "facts/mov-2022-2.png",
+   "kind": "poster"
+  },
+  {
+   "year": 2022,
+   "topic": "memes",
+   "answer": "Gentleminions",
+   "category": "Top meme",
+   "src": "facts/mem-2022-2.jpg",
+   "kind": "meme"
+  },
+  {
+   "year": 2022,
+   "topic": "movies",
+   "answer": "Puss in Boots 2",
+   "category": "Top kids movie",
+   "src": "facts/mov-2022-3.png",
+   "kind": "poster"
+  },
+  {
+   "year": 2022,
+   "topic": "memes",
+   "answer": "Morbin' Time",
+   "category": "Top meme",
+   "src": "facts/mem-2022-3.jpg",
+   "kind": "meme"
+  },
+  {
+   "year": 2022,
+   "topic": "movies",
+   "answer": "Lightyear",
+   "category": "Top kids movie",
+   "src": "facts/mov-2022-4.png",
+   "kind": "poster"
+  },
+  {
+   "year": 2022,
+   "topic": "memes",
+   "answer": "Wordle",
+   "category": "Top meme",
+   "src": "facts/mem-2022-4.png",
+   "kind": "meme"
+  },
+  {
+   "year": 2022,
+   "topic": "movies",
+   "answer": "The Bad Guys",
+   "category": "Top kids movie",
+   "src": "facts/mov-2022-5.png",
+   "kind": "poster"
+  },
+  {
+   "year": 2022,
+   "topic": "memes",
+   "answer": "Goblin mode",
+   "category": "Top meme",
+   "src": "facts/mem-2022-5.jpg",
+   "kind": "meme"
+  },
+  {
+   "year": 2023,
+   "topic": "celebs",
+   "answer": "Taylor Swift",
+   "category": "Time Person of the Year",
+   "src": "facts/poy-2023.png",
+   "kind": "face"
+  },
+  {
+   "year": 2023,
+   "topic": "music",
+   "answer": "Taylor Swift",
+   "category": "Top pop star",
+   "src": "facts/star-2023-1.png",
+   "kind": "face"
+  },
+  {
+   "year": 2023,
+   "topic": "music",
+   "answer": "SZA",
+   "category": "Top pop star",
+   "src": "facts/star-2023-2.png",
+   "kind": "face"
+  },
+  {
+   "year": 2023,
+   "topic": "music",
+   "answer": "Beyoncé",
+   "category": "Top pop star",
+   "src": "facts/star-2023-3.png",
+   "kind": "face"
+  },
+  {
+   "year": 2023,
+   "topic": "music",
+   "answer": "Ice Spice",
+   "category": "Top pop star",
+   "src": "facts/star-2023-4.png",
+   "kind": "face"
+  },
+  {
+   "year": 2023,
+   "topic": "music",
+   "answer": "Morgan Wallen",
+   "category": "Top pop star",
+   "src": "facts/star-2023-5.png",
+   "kind": "face"
+  },
+  {
+   "year": 2023,
+   "topic": "celebs",
+   "answer": "Joe Biden",
+   "category": "President",
+   "src": "facts/pres-2023.png",
+   "kind": "face"
+  },
+  {
+   "year": 2023,
+   "topic": "sports",
+   "answer": "Chiefs",
+   "category": "Super Bowl winner",
+   "src": "facts/nfl-kc.png",
+   "kind": "logo"
+  },
+  {
+   "year": 2023,
+   "topic": "sports",
+   "answer": "Nuggets",
+   "category": "NBA champion",
+   "src": "facts/nba-den.png",
+   "kind": "logo"
+  },
+  {
+   "year": 2023,
+   "topic": "sports",
+   "answer": "Rangers",
+   "category": "World Series winner",
+   "src": "facts/mlb-tex.png",
+   "kind": "logo"
+  },
+  {
+   "year": 2023,
+   "topic": "sports",
+   "answer": "Golden Knights",
+   "category": "Stanley Cup winner",
+   "src": "facts/nhl-vgk.png",
+   "kind": "logo"
+  },
+  {
+   "year": 2023,
+   "topic": "music",
+   "answer": "Rihanna",
+   "category": "Super Bowl halftime show",
+   "src": "facts/half-2023.png",
+   "kind": "photo"
+  },
+  {
+   "year": 2023,
+   "topic": "sports",
+   "answer": "Spain",
+   "category": "Women's World Cup winner",
+   "src": "facts/soc_164.png",
+   "kind": "logo"
+  },
+  {
+   "year": 2023,
+   "topic": "music",
+   "answer": "Last Night",
+   "category": "Billboard year-end #1 song",
+   "kind": ""
+  },
+  {
+   "year": 2023,
+   "topic": "movies",
+   "answer": "Everything Everywhere",
+   "category": "Best Picture (Oscars held this year)",
+   "src": "facts/pic-2023.jpg",
+   "kind": "poster"
+  },
+  {
+   "year": 2023,
+   "topic": "movies",
+   "answer": "Super Mario Bros.",
+   "category": "Top kids movie",
+   "src": "facts/mov-2023-1.png",
+   "kind": "poster"
+  },
+  {
+   "year": 2023,
+   "topic": "memes",
+   "answer": "Barbenheimer",
+   "category": "Top meme",
+   "src": "facts/mem-2023-1.png",
+   "kind": "meme"
+  },
+  {
+   "year": 2023,
+   "topic": "movies",
+   "answer": "Across the Spider-Verse",
+   "category": "Top kids movie",
+   "src": "facts/mov-2023-2.png",
+   "kind": "poster"
+  },
+  {
+   "year": 2023,
+   "topic": "memes",
+   "answer": "Grimace Shake",
+   "category": "Top meme",
+   "src": "facts/mem-2023-2.png",
+   "kind": "meme"
+  },
+  {
+   "year": 2023,
+   "topic": "movies",
+   "answer": "Wonka",
+   "category": "Top kids movie",
+   "src": "facts/mov-2023-3.png",
+   "kind": "poster"
+  },
+  {
+   "year": 2023,
+   "topic": "memes",
+   "answer": "Roman Empire",
+   "category": "Top meme",
+   "src": "facts/mem-2023-3.jpg",
+   "kind": "meme"
+  },
+  {
+   "year": 2023,
+   "topic": "movies",
+   "answer": "Elemental",
+   "category": "Top kids movie",
+   "src": "facts/mov-2023-4.png",
+   "kind": "poster"
+  },
+  {
+   "year": 2023,
+   "topic": "memes",
+   "answer": "Skibidi Toilet",
+   "category": "Top meme",
+   "src": "facts/mem-2023-4.png",
+   "kind": "meme"
+  },
+  {
+   "year": 2023,
+   "topic": "movies",
+   "answer": "TMNT: Mutant Mayhem",
+   "category": "Top kids movie",
+   "src": "facts/mov-2023-5.png",
+   "kind": "poster"
+  },
+  {
+   "year": 2023,
+   "topic": "memes",
+   "answer": "Rizz",
+   "category": "Top meme",
+   "src": "facts/mem-2023-5.jpg",
+   "kind": "meme"
+  },
+  {
+   "year": 2024,
+   "topic": "celebs",
+   "answer": "Donald Trump",
+   "category": "Time Person of the Year",
+   "src": "facts/poy-2024.png",
+   "kind": "face"
+  },
+  {
+   "year": 2024,
+   "topic": "music",
+   "answer": "Kendrick Lamar",
+   "category": "Top pop star",
+   "src": "facts/star-2024-1.png",
+   "kind": "face"
+  },
+  {
+   "year": 2024,
+   "topic": "music",
+   "answer": "Sabrina Carpenter",
+   "category": "Top pop star",
+   "src": "facts/star-2024-2.png",
+   "kind": "face"
+  },
+  {
+   "year": 2024,
+   "topic": "music",
+   "answer": "Taylor Swift",
+   "category": "Top pop star",
+   "src": "facts/star-2024-3.png",
+   "kind": "face"
+  },
+  {
+   "year": 2024,
+   "topic": "music",
+   "answer": "Chappell Roan",
+   "category": "Top pop star",
+   "src": "facts/star-2024-4.png",
+   "kind": "face"
+  },
+  {
+   "year": 2024,
+   "topic": "music",
+   "answer": "Charli XCX",
+   "category": "Top pop star",
+   "src": "facts/star-2024-5.png",
+   "kind": "face"
+  },
+  {
+   "year": 2024,
+   "topic": "celebs",
+   "answer": "Joe Biden",
+   "category": "President",
+   "src": "facts/pres-2024.png",
+   "kind": "face"
+  },
+  {
+   "year": 2024,
+   "topic": "sports",
+   "answer": "Chiefs",
+   "category": "Super Bowl winner",
+   "src": "facts/nfl-kc.png",
+   "kind": "logo"
+  },
+  {
+   "year": 2024,
+   "topic": "sports",
+   "answer": "Celtics",
+   "category": "NBA champion",
+   "src": "facts/nba-bos.png",
+   "kind": "logo"
+  },
+  {
+   "year": 2024,
+   "topic": "sports",
+   "answer": "Dodgers",
+   "category": "World Series winner",
+   "src": "facts/mlb-lad.png",
+   "kind": "logo"
+  },
+  {
+   "year": 2024,
+   "topic": "sports",
+   "answer": "Panthers",
+   "category": "Stanley Cup winner",
+   "src": "facts/nhl-fla.png",
+   "kind": "logo"
+  },
+  {
+   "year": 2024,
+   "topic": "music",
+   "answer": "Usher",
+   "category": "Super Bowl halftime show",
+   "kind": ""
+  },
+  {
+   "year": 2024,
+   "topic": "sports",
+   "answer": "Paris",
+   "category": "Summer Olympics host",
+   "src": "facts/oly-2024.png",
+   "kind": "logo"
+  },
+  {
+   "year": 2024,
+   "topic": "music",
+   "answer": "Lose Control",
+   "category": "Billboard year-end #1 song",
+   "src": "facts/song-2024.jpg",
+   "kind": "cover"
+  },
+  {
+   "year": 2024,
+   "topic": "movies",
+   "answer": "Oppenheimer",
+   "category": "Best Picture (Oscars held this year)",
+   "src": "facts/pic-2024.jpg",
+   "kind": "poster"
+  },
+  {
+   "year": 2024,
+   "topic": "movies",
+   "answer": "Inside Out 2",
+   "category": "Top kids movie",
+   "src": "facts/mov-2024-1.png",
+   "kind": "poster"
+  },
+  {
+   "year": 2024,
+   "topic": "memes",
+   "answer": "Moo Deng",
+   "category": "Top meme",
+   "src": "facts/mem-2024-1.png",
+   "kind": "meme"
+  },
+  {
+   "year": 2024,
+   "topic": "movies",
+   "answer": "Wicked",
+   "category": "Top kids movie",
+   "src": "facts/mov-2024-2.png",
+   "kind": "poster"
+  },
+  {
+   "year": 2024,
+   "topic": "memes",
+   "answer": "Very demure",
+   "category": "Top meme",
+   "src": "facts/mem-2024-2.jpg",
+   "kind": "meme"
+  },
+  {
+   "year": 2024,
+   "topic": "movies",
+   "answer": "Moana 2",
+   "category": "Top kids movie",
+   "src": "facts/mov-2024-3.png",
+   "kind": "poster"
+  },
+  {
+   "year": 2024,
+   "topic": "memes",
+   "answer": "Hawk Tuah",
+   "category": "Top meme",
+   "src": "facts/mem-2024-3.png",
+   "kind": "meme"
+  },
+  {
+   "year": 2024,
+   "topic": "movies",
+   "answer": "Despicable Me 4",
+   "category": "Top kids movie",
+   "src": "facts/mov-2024-4.png",
+   "kind": "poster"
+  },
+  {
+   "year": 2024,
+   "topic": "memes",
+   "answer": "Raygun",
+   "category": "Top meme",
+   "src": "facts/mem-2024-4.jpg",
+   "kind": "meme"
+  },
+  {
+   "year": 2024,
+   "topic": "movies",
+   "answer": "Mufasa",
+   "category": "Top kids movie",
+   "src": "facts/mov-2024-5.png",
+   "kind": "poster"
+  },
+  {
+   "year": 2024,
+   "topic": "memes",
+   "answer": "Brat summer",
+   "category": "Top meme",
+   "src": "facts/mem-2024-5.png",
+   "kind": "meme"
+  },
+  {
+   "year": 2025,
+   "topic": "celebs",
+   "answer": "Architects of AI",
+   "category": "Time Person of the Year",
+   "kind": ""
+  },
+  {
+   "year": 2025,
+   "topic": "music",
+   "answer": "Bad Bunny",
+   "category": "Top pop star",
+   "src": "facts/star-2025-1.png",
+   "kind": "face"
+  },
+  {
+   "year": 2025,
+   "topic": "music",
+   "answer": "Taylor Swift",
+   "category": "Top pop star",
+   "src": "facts/star-2025-2.png",
+   "kind": "face"
+  },
+  {
+   "year": 2025,
+   "topic": "music",
+   "answer": "Lady Gaga",
+   "category": "Top pop star",
+   "src": "facts/star-2025-3.png",
+   "kind": "face"
+  },
+  {
+   "year": 2025,
+   "topic": "music",
+   "answer": "Kendrick Lamar",
+   "category": "Top pop star",
+   "src": "facts/star-2025-4.png",
+   "kind": "face"
+  },
+  {
+   "year": 2025,
+   "topic": "music",
+   "answer": "Sabrina Carpenter",
+   "category": "Top pop star",
+   "src": "facts/star-2025-5.png",
+   "kind": "face"
+  },
+  {
+   "year": 2025,
+   "topic": "celebs",
+   "answer": "Donald Trump",
+   "category": "President",
+   "src": "facts/pres-2025.png",
+   "kind": "face"
+  },
+  {
+   "year": 2025,
+   "topic": "sports",
+   "answer": "Eagles",
+   "category": "Super Bowl winner",
+   "src": "facts/nfl-phi.png",
+   "kind": "logo"
+  },
+  {
+   "year": 2025,
+   "topic": "sports",
+   "answer": "Thunder",
+   "category": "NBA champion",
+   "src": "facts/nba-okc.png",
+   "kind": "logo"
+  },
+  {
+   "year": 2025,
+   "topic": "sports",
+   "answer": "Dodgers",
+   "category": "World Series winner",
+   "src": "facts/mlb-lad.png",
+   "kind": "logo"
+  },
+  {
+   "year": 2025,
+   "topic": "sports",
+   "answer": "Panthers",
+   "category": "Stanley Cup winner",
+   "src": "facts/nhl-fla.png",
+   "kind": "logo"
+  },
+  {
+   "year": 2025,
+   "topic": "music",
+   "answer": "Kendrick Lamar",
+   "category": "Super Bowl halftime show",
+   "src": "facts/half-2025.jpeg",
+   "kind": "photo"
+  },
+  {
+   "year": 2025,
+   "topic": "music",
+   "answer": "Die with a Smile",
+   "category": "Billboard year-end #1 song",
+   "src": "facts/song-2025.png",
+   "kind": "cover"
+  },
+  {
+   "year": 2025,
+   "topic": "movies",
+   "answer": "Anora",
+   "category": "Best Picture (Oscars held this year)",
+   "src": "facts/pic-2025.jpg",
+   "kind": "poster"
+  },
+  {
+   "year": 2025,
+   "topic": "movies",
+   "answer": "Zootopia 2",
+   "category": "Top kids movie",
+   "src": "facts/mov-2025-1.png",
+   "kind": "poster"
+  },
+  {
+   "year": 2025,
+   "topic": "memes",
+   "answer": "6-7",
+   "category": "Top meme",
+   "src": "facts/mem-2025-1.jpg",
+   "kind": "meme"
+  },
+  {
+   "year": 2025,
+   "topic": "movies",
+   "answer": "A Minecraft Movie",
+   "category": "Top kids movie",
+   "src": "facts/mov-2025-2.png",
+   "kind": "poster"
+  },
+  {
+   "year": 2025,
+   "topic": "memes",
+   "answer": "Italian brainrot",
+   "category": "Top meme",
+   "src": "facts/mem-2025-2.png",
+   "kind": "meme"
+  },
+  {
+   "year": 2025,
+   "topic": "movies",
+   "answer": "Lilo & Stitch",
+   "category": "Top kids movie",
+   "src": "facts/mov-2025-3.png",
+   "kind": "poster"
+  },
+  {
+   "year": 2025,
+   "topic": "memes",
+   "answer": "Labubu",
+   "category": "Top meme",
+   "src": "facts/mem-2025-3.png",
+   "kind": "meme"
+  },
+  {
+   "year": 2025,
+   "topic": "movies",
+   "answer": "Wicked: For Good",
+   "category": "Top kids movie",
+   "src": "facts/mov-2025-4.png",
+   "kind": "poster"
+  },
+  {
+   "year": 2025,
+   "topic": "memes",
+   "answer": "Clanker",
+   "category": "Top meme",
+   "src": "facts/mem-2025-4.jpg",
+   "kind": "meme"
+  },
+  {
+   "year": 2025,
+   "topic": "movies",
+   "answer": "How to Train Your Dragon",
+   "category": "Top kids movie",
+   "src": "facts/mov-2025-5.png",
+   "kind": "poster"
+  },
+  {
+   "year": 2025,
+   "topic": "memes",
+   "answer": "Jet2holiday",
+   "category": "Top meme",
+   "src": "facts/mem-2025-5.jpg",
+   "kind": "meme"
+  },
+  {
+   "year": 2026,
+   "topic": "music",
+   "answer": "Taylor Swift",
+   "category": "Top pop star",
+   "src": "facts/star-2026-1.png",
+   "kind": "face"
+  },
+  {
+   "year": 2026,
+   "topic": "music",
+   "answer": "Bruno Mars",
+   "category": "Top pop star",
+   "src": "facts/star-2026-2.png",
+   "kind": "face"
+  },
+  {
+   "year": 2026,
+   "topic": "music",
+   "answer": "Sabrina Carpenter",
+   "category": "Top pop star",
+   "src": "facts/star-2026-3.png",
+   "kind": "face"
+  },
+  {
+   "year": 2026,
+   "topic": "music",
+   "answer": "Ariana Grande",
+   "category": "Top pop star",
+   "src": "facts/star-2026-4.png",
+   "kind": "face"
+  },
+  {
+   "year": 2026,
+   "topic": "music",
+   "answer": "Olivia Rodrigo",
+   "category": "Top pop star",
+   "src": "facts/star-2026-5.png",
+   "kind": "face"
+  },
+  {
+   "year": 2026,
+   "topic": "celebs",
+   "answer": "Donald Trump",
+   "category": "President",
+   "src": "facts/pres-2026.png",
+   "kind": "face"
+  },
+  {
+   "year": 2026,
+   "topic": "sports",
+   "answer": "Seahawks",
+   "category": "Super Bowl winner",
+   "src": "facts/nfl-sea.png",
+   "kind": "logo"
+  },
+  {
+   "year": 2026,
+   "topic": "sports",
+   "answer": "Knicks",
+   "category": "NBA champion",
+   "src": "facts/nba-ny.png",
+   "kind": "logo"
+  },
+  {
+   "year": 2026,
+   "topic": "sports",
+   "answer": "Brewers",
+   "category": "World Series winner",
+   "src": "facts/mlb-mil.png",
+   "kind": "logo"
+  },
+  {
+   "year": 2026,
+   "topic": "sports",
+   "answer": "Hurricanes",
+   "category": "Stanley Cup winner",
+   "src": "facts/nhl-car.png",
+   "kind": "logo"
+  },
+  {
+   "year": 2026,
+   "topic": "music",
+   "answer": "Bad Bunny",
+   "category": "Super Bowl halftime show",
+   "src": "facts/half-2026.png",
+   "kind": "photo"
+  },
+  {
+   "year": 2026,
+   "topic": "sports",
+   "answer": "Spain",
+   "category": "World Cup winner",
+   "src": "facts/soc_164.png",
+   "kind": "logo"
+  },
+  {
+   "year": 2026,
+   "topic": "sports",
+   "answer": "Milano Cortina",
+   "category": "Winter Olympics host",
+   "src": "facts/oly-2026.png",
+   "kind": "logo"
+  },
+  {
+   "year": 2026,
+   "topic": "movies",
+   "answer": "One Battle After Another",
+   "category": "Best Picture (Oscars held this year)",
+   "src": "facts/pic-2026.jpg",
+   "kind": "poster"
+  },
+  {
+   "year": 2026,
+   "topic": "movies",
+   "answer": "Super Mario Galaxy",
+   "category": "Top kids movie",
+   "src": "facts/mov-2026-1.png",
+   "kind": "poster"
+  },
+  {
+   "year": 2026,
+   "topic": "memes",
+   "answer": "Punch the Monkey",
+   "category": "Top meme",
+   "src": "facts/mem-2026-1.png",
+   "kind": "meme"
+  },
+  {
+   "year": 2026,
+   "topic": "movies",
+   "answer": "Toy Story 5",
+   "category": "Top kids movie",
+   "src": "facts/mov-2026-2.png",
+   "kind": "poster"
+  },
+  {
+   "year": 2026,
+   "topic": "memes",
+   "answer": "Realistic Troll Face",
+   "category": "Top meme",
+   "src": "facts/mem-2026-2.jpg",
+   "kind": "meme"
+  },
+  {
+   "year": 2026,
+   "topic": "movies",
+   "answer": "Minions & Monsters",
+   "category": "Top kids movie",
+   "src": "facts/mov-2026-3.png",
+   "kind": "poster"
+  },
+  {
+   "year": 2026,
+   "topic": "memes",
+   "answer": "Baby Sinclair",
+   "category": "Top meme",
+   "src": "facts/mem-2026-3.png",
+   "kind": "meme"
+  },
+  {
+   "year": 2026,
+   "topic": "movies",
+   "answer": "Hoppers",
+   "category": "Top kids movie",
+   "src": "facts/mov-2026-4.png",
+   "kind": "poster"
+  },
+  {
+   "year": 2026,
+   "topic": "memes",
+   "answer": "Conformity Gate",
+   "category": "Top meme",
+   "src": "facts/mem-2026-4.jpg",
+   "kind": "meme"
+  },
+  {
+   "year": 2026,
+   "topic": "movies",
+   "answer": "Moana",
+   "category": "Top kids movie",
+   "src": "facts/mov-2026-5.png",
+   "kind": "poster"
+  },
+  {
+   "year": 2026,
+   "topic": "memes",
+   "answer": "Bieberchella",
+   "category": "Top meme",
+   "src": "facts/mem-2026-5.jpg",
+   "kind": "meme"
+  }
+ ]
+}
