@@ -25,7 +25,7 @@ const COLORS = ["#7fd1c7", "#ffd166", "#ef6f6c", "#a78bfa", "#6bcB77", "#ff9ff3"
 const pack = createPack();
 
 // ---------- settings ----------
-const DEFAULTS = { mode: "throw", who: "president", real: false, bonus: true, auto: false, knobs: true, settings: false, showCam: true, holdMs: 500, minSpeed: 700 };
+const DEFAULTS = { mode: "throw", who: "president", stars: "top", real: false, bonus: true, auto: false, knobs: true, settings: false, showCam: true, holdMs: 500, minSpeed: 700 };
 let S = { ...DEFAULTS };
 try { S = { ...DEFAULTS, ...JSON.parse(localStorage.getItem("hp-slice-party") || "{}") }; } catch { /* no storage: defaults */ }
 S.auto = /[#&]auto\b/.test(location.hash) ? true : S.auto;
@@ -55,11 +55,16 @@ function loadout(count) {
   const year = 2020 + count;
   const list = [];
   if (S.mode === "year") {
-    const entry = pack.get(year, S.who);
-    const showPicture = S.real && entry && entry.image;
-    const caption = S.real && entry && entry.name ? entry.name : S.who === "president" ? "President" : "Pop star";
-    for (let i = 0; i < count; i++) list.push({ spec: specFor("person", { r: count > 5 ? 66 : 74, label: String(year), caption, image: showPicture ? entry.image : null }), points: 1 });
-    return { title: `${year} ${S.who === "president" ? "president" : "pop star"}`, list };
+    const people = pack.list(year, S.who);
+    // pop stars: the year's top star, or (All five) the year's list in rank order, starting over after the fifth
+    const pick = (i) => (!people.length ? null : S.who === "popstar" && S.stars === "all" ? people[i % people.length] : people[0]);
+    for (let i = 0; i < count; i++) {
+      const entry = pick(i);
+      const showPicture = S.real && entry && entry.image;
+      const caption = S.real && entry && entry.name ? entry.name : S.who === "president" ? "President" : "Pop star";
+      list.push({ spec: specFor("person", { r: count > 5 ? 66 : 74, label: String(year), caption, image: showPicture ? entry.image : null }), points: 1 });
+    }
+    return { title: `${year} ${S.who === "president" ? "president" : S.stars === "all" ? "pop stars" : "top pop star"}`, list };
   }
   const r = count > 5 ? 62 : 70;
   for (let i = 0; i < count; i++) list.push({ spec: specFor("disco", { r, label: String(year) }), points: 1 });
@@ -491,7 +496,9 @@ $("resetKeys").onclick = () => { keys.reset(); paintKeys(); keys.decorate(docume
 function syncUI() {
   document.querySelectorAll("input[name=mode]").forEach((r) => (r.checked = r.value === S.mode));
   document.querySelectorAll("input[name=who]").forEach((r) => (r.checked = r.value === S.who));
+  document.querySelectorAll("input[name=stars]").forEach((r) => (r.checked = r.value === S.stars));
   $("who").hidden = S.mode !== "year";
+  $("stars").hidden = S.mode !== "year" || S.who !== "popstar";
   $("real").checked = S.real;
   $("bonus").checked = S.bonus;
   $("auto").checked = S.auto;
@@ -507,6 +514,7 @@ function syncUI() {
 }
 document.querySelectorAll("input[name=mode]").forEach((r) => (r.onchange = () => { S.mode = r.value; save(); syncUI(); }));
 document.querySelectorAll("input[name=who]").forEach((r) => (r.onchange = () => { S.who = r.value; save(); syncUI(); }));
+document.querySelectorAll("input[name=stars]").forEach((r) => (r.onchange = () => { S.stars = r.value; save(); syncUI(); }));
 $("real").onchange = (e) => { S.real = e.target.checked; save(); syncUI(); };
 $("bonus").onchange = (e) => { S.bonus = e.target.checked; save(); };
 $("auto").onchange = (e) => { S.auto = e.target.checked; save(); syncUI(); };

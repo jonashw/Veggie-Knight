@@ -3,31 +3,39 @@
 // A pack is a folder with a pack.json and the pictures it names:
 //
 //   { "2024": { "president": { "name": "Joe Biden", "src": "biden2021_original.jpg" },
-//               "popstar":   { "name": "…", "src": "…" } }, … }
+//               "popstars": [ { "name": "Kendrick Lamar", "src": "2024-1-kendrick-lamar.png" }, … ] }, … }
+//
+// "popstars" is the year's list in rank order (the first is the year's top star); a single "popstar" entry works too.
 //
 // The page looks for private/pack.json (ignored by git) or ?pack=<folder url>, and "Load picture pack" lets a
 // person pick the folder's files. Without a pack, Year mode throws plain silhouettes with the year on them.
 // Pictures are only drawn while the "Real people" switch is on.
 
 export function createPack() {
-  const people = new Map(); // "2024:president" -> { name, image }
+  const people = new Map(); // "2024:president" -> [{ name, image }], "2024:popstar" -> the year's list in rank order
   let source = "";
 
   function add(json, urlOf) {
     let n = 0;
     for (const [year, kinds] of Object.entries(json || {})) {
       if (!/^\d{4}$/.test(year) || !kinds || typeof kinds !== "object") continue;
-      for (const kind of ["president", "popstar"]) {
-        const e = kinds[kind];
-        if (!e) continue;
-        const url = e.src ? urlOf(e.src) : null;
+      const load = (e) => {
+        const url = e && e.src ? urlOf(e.src) : null;
         let image = null;
         if (url) {
           image = new Image();
           image.src = url;
         }
-        people.set(year + ":" + kind, { name: e.name || "", image });
+        return { name: (e && e.name) || "", image };
+      };
+      if (kinds.president) {
+        people.set(year + ":president", [load(kinds.president)]);
         n++;
+      }
+      const stars = Array.isArray(kinds.popstars) ? kinds.popstars : kinds.popstar ? [kinds.popstar] : [];
+      if (stars.length) {
+        people.set(year + ":popstar", stars.map(load));
+        n += stars.length;
       }
     }
     return n;
@@ -58,8 +66,10 @@ export function createPack() {
       source = "your files";
       return n;
     },
-    get: (year, kind) => people.get(year + ":" + kind) || null,
-    size: () => people.size,
+    // the year's people for a kind, in rank order (one for a president), or [] when the pack has none
+    list: (year, kind) => people.get(year + ":" + kind) || [],
+    get: (year, kind) => (people.get(year + ":" + kind) || [null])[0],
+    size: () => [...people.values()].reduce((n, l) => n + l.length, 0),
     source: () => source,
   };
 }
