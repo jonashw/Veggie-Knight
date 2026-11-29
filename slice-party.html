@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Slice Party</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #000; color: #eee; font: 16px/1.4 system-ui, sans-serif; overflow: hidden; }
+  #wrap { position: relative; width: 100vw; height: 100vh; background: #000; }
+  canvas#stage { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; touch-action: none; cursor: crosshair; }
+  video#video { position: absolute; top: 14px; left: 14px; width: 220px; border-radius: 10px; opacity: .85; transform: scaleX(-1); border: 2px solid rgba(255,255,255,.35); display: none; pointer-events: none; }
+  #camOn { position: absolute; top: 14px; left: 246px; display: none; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 99px; background: rgba(0,0,0,.65); font-weight: 600; pointer-events: none; }
+  #camOn i { width: 12px; height: 12px; border-radius: 50%; background: #ff3b3b; box-shadow: 0 0 10px #ff3b3b; animation: pulse 1.4s infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+  #sheet { position: absolute; right: 14px; bottom: 14px; width: min(400px, calc(100vw - 28px)); max-height: calc(100vh - 28px); overflow: auto; background: rgba(14,14,20,.9); border: 1px solid #2c2c36; border-radius: 12px; padding: 12px 14px; display: grid; gap: 10px; }
+  #sheet.hidden { display: none; }
+  #knobBtn { position: absolute; right: 14px; bottom: 14px; display: none; }
+  #wrap:has(#sheet.hidden) #knobBtn { display: block; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+  .row > b { width: 100%; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #9a9aa6; font-weight: 600; }
+  button, select { font: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid #4a4a58; background: #26262f; color: #eee; cursor: pointer; }
+  button small { color: #9a9aa6; }
+  #launches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; width: 100%; }
+  #launches button { padding: 6px 4px; text-align: center; }
+  .seg { display: inline-flex; border: 1px solid #4a4a58; border-radius: 8px; overflow: hidden; }
+  .seg label { padding: 7px 12px; cursor: pointer; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg label:has(input:checked) { background: #7fd1c7; color: #111; font-weight: 700; }
+  .seg label:has(input:focus-visible) { outline: 2px solid #fff; outline-offset: -2px; }
+  label.sw { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+  input[type=range] { width: 150px; }
+  .note { color: #9a9aa6; font-size: 13px; margin: 0; }
+  .msg { color: #ffb86b; }
+  kbd, .hk-chip { font: 600 12px ui-monospace, monospace; padding: 2px 6px; border-radius: 5px; border: 1px solid #4a4a58; background: #1b1b22; }
+  #keyList { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; }
+  @media (hover: none) { #launches kbd { display: none; } }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="stage"></canvas>
+  <video id="video" playsinline muted></video>
+  <div id="camOn"><i></i>Camera on · nothing is recorded or sent</div>
+  <button id="knobBtn" title="Show the controls">Knobs <kbd data-key-for="knobs"></kbd></button>
+
+  <div id="sheet">
+    <div class="row">
+      <b>What gets thrown</b>
+      <div class="seg" role="radiogroup" aria-label="Thrown objects">
+        <label><input type="radio" name="mode" value="throw">Throw <kbd data-key-for="throw"></kbd></label>
+        <label><input type="radio" name="mode" value="year">Year <kbd data-key-for="year"></kbd></label>
+      </div>
+      <div class="seg" id="who" role="radiogroup" aria-label="Who the year throws" hidden>
+        <label><input type="radio" name="who" value="president">President</label>
+        <label><input type="radio" name="who" value="popstar">Pop star</label>
+      </div>
+      <label class="sw" title="Pictures of real people in Year mode. For the private party only."><input type="checkbox" id="real" role="switch">Real people <kbd data-key-for="real"></kbd></label>
+      <label class="sw" title="Now and then a gold 2027 ball, top hats or the New Year's baby come too"><input type="checkbox" id="bonus" role="switch">Bonus objects</label>
+    </div>
+    <div class="row">
+      <b>Launch (as if you held up that many fingers)</b>
+      <div id="launches"></div>
+    </div>
+    <div class="row">
+      <b>Hands</b>
+      <button id="camBtn">Start camera</button><kbd data-key-for="camera"></kbd>
+      <label class="sw"><input type="checkbox" id="showCam" role="switch">Show camera</label>
+      <label class="sw"><input type="checkbox" id="auto" role="switch">Autopilot <kbd data-key-for="auto"></kbd></label>
+      <button id="fsBtn">Full screen <kbd data-key-for="fullscreen"></kbd></button>
+     
+    </div>
+    <p class="note msg" id="msg"></p>
+    <div class="row" id="perfRow"></div>
+    <div id="settings" hidden>
+      <div class="row">
+        <b>Settings</b>
+        <label class="sw">Hold time <input type="range" id="hold" min="300" max="1200" step="50"> <span id="holdV"></span></label>
+        <label class="sw">Slice speed <input type="range" id="speedK" min="300" max="1800" step="50"> <span id="speedV"></span></label>
+        <div id="keyList" style="width:100%"></div>
+        <button id="resetKeys">Reset keys</button>
+        <label class="sw">Load picture pack <input type="file" id="packFiles" multiple></label>
+        <p class="note" id="packNote"></p>
+      </div>
+    </div>
+    <p class="note">Settings <kbd data-key-for="settings"></kbd> · Knobs <kbd data-key-for="knobs"></kbd></p>
+  </div>
+</div>
+<script src="lib/hp-camera.js"></script>
+<script type="module" src="src/party/slice-party.js"></script>
+</body>
+</html>

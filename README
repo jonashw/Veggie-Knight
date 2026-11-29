@@ -5,3 +5,40 @@ The graphics are hand-drawn and the gameplay is basic.
 Runs in your browser; requires JavaScript and HTML5 (Canvas).
 
 Play it here: http://jonashw.github.io/Veggie-Knight/
+
+
+Slice Party (hands, for the Party Wall)
+=======================================
+
+slice-party.html is Veggie Knight for a TV: a camera sees your hands, each hand is a glowing cursor, and a fast
+stroke of a hand slices what it passes through. Run it from a web server (the camera needs https or localhost):
+
+    python3 -m http.server 8000     then open http://localhost:8000/slice-party.html
+
+Playing
+- Launch: hold up 1 to 5 fingers, still, for about half a second. Two hands close together add up, so 6 and 7
+  are two hands (5+1, 4+3 and so on). Moving hands never launch, so slicing never throws anything.
+- Each launch throws that many things, once. A round is over when they have all landed or been cut; its score
+  shows, and another launch can start at any time, even in the middle of a round.
+- Throw | Year (segmented control, keys T and Y). Throw: N disco balls labelled 202N, and now and then a bonus
+  (a gold 2027 ball, a pair of top hats, the New Year's baby). Year: N of that year's president or pop star.
+- No camera? Number keys 1 to 7 (or the Throw buttons) launch, and dragging a mouse or finger slices.
+- Autopilot (A) plays by itself with virtual hands. K hides the controls, S shows the settings and rebinds keys,
+  F shows the speed readout, and "Record a speed run" plays a hands-off 40 seconds and makes a report.
+- On the Party Wall open it with #wall on the address to start with the controls hidden.
+
+Supported use and pitfalls
+- Frames stay in the page. Nothing is recorded or sent anywhere. The first start downloads the hand model
+  (about 8 MB) from public CDNs (jsdelivr and storage.googleapis.com), so it needs internet once; the browser
+  keeps it after that.
+- getUserMedia only works on https or localhost. A plain http://<some-ip>/ address gets no camera; the page
+  then says so and the mouse and keys still work. (The Party Wall Android app shows the phone's page over plain
+  http, so the camera does not work there yet; see jons-house-party android/party-wall/README.)
+- Real people are for Jon's private party only. Year mode throws plain silhouettes unless the "Real people" switch
+  is on AND a picture pack is loaded. The pictures are never in this public repo: put them in a private/ folder
+  (git ignores it) or load them with "Load picture pack" in Settings. docs/pack.example.json shows the pack.json.
+  Never put a pack in git, a PR, a page or a public host.
+- A still hand held up with fingers counts as a launch, so a hand that hovers while slicing can throw a 1. Slice
+  by moving.
+- lib/hp-hand-track.js, hp-camera.js, hp-hotkeys.js and hp-perf.js are copies of jonashw/jons-house-party
+  apps/web/public/toys. Change them there first, then copy them here.

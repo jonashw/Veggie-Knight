@@ -1,0 +1,5 @@
+{
+  "2021": { "president": { "name": "Joe Biden", "src": "biden2021_original.jpg" },
+            "popstar":   { "name": "(pop star's name)", "src": "popstar-2021.jpg" } },
+  "2025": { "president": { "name": "Donald Trump", "src": "trump2025_original.jpg" } }
+}

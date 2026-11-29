@@ -29,3 +29,6 @@ obj/
 _ReSharper*/
 [Tt]est[Rr]esult*
 _.swo
+
+# private pictures for Slice Party (real people, in-copyright images): never commit these
+private/
