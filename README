@@ -36,7 +36,8 @@ Supported use and pitfalls
   http, so the camera does not work there yet; see jons-house-party android/party-wall/README.)
 - Real people are for Jon's private party only. Year mode throws plain silhouettes unless the "Real people" switch
   is on AND a picture pack is loaded. The pictures are never in this public repo: put them in a private/ folder
-  (git ignores it) or load them with "Load picture pack" in Settings. docs/pack.example.json shows the pack.json.
+  (git ignores it) or load them with "Load picture pack" in Settings. docs/pack.example.json shows the pack.json. Pop stars
+  are a year's list in rank order; Year > Pop star throws the top one, or all five with "All five".
   Never put a pack in git, a PR, a page or a public host.
 - A still hand held up with fingers counts as a launch, so a hand that hovers while slicing can throw a 1. Slice
   by moving.
