@@ -22,6 +22,9 @@ Playing
   shows, and another launch can start at any time, even in the middle of a round.
 - Throw | Year (segmented control, keys T and Y). Throw: N disco balls labelled 202N, and now and then a bonus
   (a gold 2027 ball, a pair of top hats, the New Year's baby). Year: N of that year's president or pop star.
+  Pick the year: N calls the year 202N (7 = a surprise year) and a topic (Sports, Movies, Memes, Music, Celebs);
+  things from several years fly up and you slice only the called year's (right +2, wrong -1, each cut shows its year).
+  It needs the private pack's "facts" list (same shape as the shared year-facts.json).
 - No camera? Number keys 1 to 7 (or the Throw buttons) launch, and dragging a mouse or finger slices.
 - Autopilot (A) plays by itself with virtual hands. K hides the controls, S shows the settings and rebinds keys,
   F shows the speed readout, and "Record a speed run" plays a hands-off 40 seconds and makes a report.

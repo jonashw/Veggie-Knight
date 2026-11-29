@@ -50,6 +50,14 @@
       <div class="seg" role="radiogroup" aria-label="Thrown objects">
         <label><input type="radio" name="mode" value="throw">Throw <kbd data-key-for="throw"></kbd></label>
         <label><input type="radio" name="mode" value="year">Year <kbd data-key-for="year"></kbd></label>
+        <label><input type="radio" name="mode" value="pick">Pick the year <kbd data-key-for="pick"></kbd></label>
+      </div>
+      <div class="seg" id="topic" role="radiogroup" aria-label="Pick the year topic" hidden>
+        <label><input type="radio" name="topic" value="sports">Sports</label>
+        <label><input type="radio" name="topic" value="movies">Movies</label>
+        <label><input type="radio" name="topic" value="memes">Memes</label>
+        <label><input type="radio" name="topic" value="music">Music</label>
+        <label><input type="radio" name="topic" value="celebs">Celebs</label>
       </div>
       <div class="seg" id="who" role="radiogroup" aria-label="Who the year throws" hidden>
         <label><input type="radio" name="who" value="president">President</label>
@@ -59,7 +67,7 @@
         <label><input type="radio" name="stars" value="top">Top one</label>
         <label><input type="radio" name="stars" value="all">All five</label>
       </div>
-      <label class="sw" title="Pictures of real people in Year mode. For the private party only."><input type="checkbox" id="real" role="switch">Real people <kbd data-key-for="real"></kbd></label>
+      <label class="sw" title="Pictures of real people, logos and posters in Year and Pick the year. For the private party only."><input type="checkbox" id="real" role="switch">Real people <kbd data-key-for="real"></kbd></label>
       <label class="sw" title="Now and then a gold 2027 ball, top hats or the New Year's baby come too"><input type="checkbox" id="bonus" role="switch">Bonus objects</label>
     </div>
     <div class="row">

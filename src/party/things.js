@@ -156,7 +156,7 @@ function drawBaby(g, r) {
 }
 
 // ---- a person on a medallion: the picture (when there is one and real people are on) or a plain silhouette ----
-function drawPerson(g, r, { label, caption, image }) {
+function drawPerson(g, r, { label, caption, image, fit }) {
   g.save();
   g.beginPath();
   g.arc(0, 0, r, 0, TAU);
@@ -166,7 +166,14 @@ function drawPerson(g, r, { label, caption, image }) {
   bg.addColorStop(1, "#2a2f66");
   g.fillStyle = bg;
   g.fillRect(-r, -r, r * 2, r * 2);
-  if (image && image.complete && image.naturalWidth) {
+  if (image && image.complete && image.naturalWidth && fit === "contain") {
+    // logos and posters: the whole picture on a light disc, nothing cut off
+    g.fillStyle = "#f1f1f4";
+    g.fillRect(-r, -r, r * 2, r * 2);
+    const k = Math.min((r * 1.5) / image.naturalWidth, (r * 1.5) / image.naturalHeight);
+    const w = image.naturalWidth * k, h = image.naturalHeight * k;
+    g.drawImage(image, -w / 2, -h / 2, w, h);
+  } else if (image && image.complete && image.naturalWidth) {
     const k = Math.max((r * 2) / image.naturalWidth, (r * 2) / image.naturalHeight);
     const w = image.naturalWidth * k, h = image.naturalHeight * k;
     g.drawImage(image, -w / 2, -h / 2 + (h > r * 2 ? r * 0.08 : 0), w, h);
@@ -185,10 +192,12 @@ function drawPerson(g, r, { label, caption, image }) {
   g.beginPath();
   g.arc(0, 0, r - 3, 0, TAU);
   g.stroke();
-  g.save();
-  g.translate(0, r * 0.62);
-  banner(g, label, r * 1.3, r * 0.5, "#f2c94c", "#1a1a20");
-  g.restore();
+  if (label) {
+    g.save();
+    g.translate(0, r * 0.62);
+    banner(g, label, r * 1.3, r * 0.5, "#f2c94c", "#1a1a20");
+    g.restore();
+  }
   if (caption) {
     g.save();
     g.translate(0, -r * 0.86);
@@ -205,7 +214,7 @@ function drawPerson(g, r, { label, caption, image }) {
 
 // spec: { kind: "disco" | "gold" | "hat" | "baby" | "person", label?, caption?, image?, r }
 export function sprite(spec) {
-  const key = [spec.kind, spec.label || "", spec.caption || "", spec.image ? spec.image.src : "", spec.r].join("|");
+  const key = [spec.kind, spec.label || "", spec.caption || "", spec.image ? spec.image.src : "", spec.r, spec.fit || ""].join("|");
   let s = cache.get(key);
   // a picture that was still loading when the sprite was made gets drawn again once it has arrived
   if (s && s.waiting && spec.image && spec.image.complete && spec.image.naturalWidth) s = null;

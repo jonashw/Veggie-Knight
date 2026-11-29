@@ -6,6 +6,8 @@
 // or been cut; its score shows, and another launch can start any time, even in the middle of a round.
 // Throw: N disco balls labelled 202N (plus a bonus now and then). Year: N of that year's president or pop star
 // (pictures from a private pack, and only while "Real people" is on).
+// Pick the year: N fingers calls the year 202N (7 = a surprise year) and a topic (sports, movies, memes, music,
+// celebs). Things from several years fly up; slice only the called year's. Right +2, wrong -1, and each cut shows its year.
 //
 // Frames from the camera stay in this page. Nothing is recorded or sent anywhere.
 
@@ -25,7 +27,7 @@ const COLORS = ["#7fd1c7", "#ffd166", "#ef6f6c", "#a78bfa", "#6bcB77", "#ff9ff3"
 const pack = createPack();
 
 // ---------- settings ----------
-const DEFAULTS = { mode: "throw", who: "president", stars: "top", real: false, bonus: true, auto: false, knobs: true, settings: false, showCam: true, holdMs: 500, minSpeed: 700 };
+const DEFAULTS = { mode: "throw", topic: "sports", who: "president", stars: "top", real: false, bonus: true, auto: false, knobs: true, settings: false, showCam: true, holdMs: 500, minSpeed: 700 };
 let S = { ...DEFAULTS };
 try { S = { ...DEFAULTS, ...JSON.parse(localStorage.getItem("hp-slice-party") || "{}") }; } catch { /* no storage: defaults */ }
 S.auto = /[#&]auto\b/.test(location.hash) ? true : S.auto;
@@ -51,7 +53,29 @@ function specFor(kind, extra = {}) {
 }
 
 // what a launch of `count` throws, as [{ spec, points }]
+const TOPICS = { sports: "Sports", movies: "Movies", memes: "Memes", music: "Music", celebs: "Celebs" };
+const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+// Pick the year: about half the throw is from the called year, the rest are decoys from other years, same topic
+function pickLoadout(count) {
+  const all = pack.facts(S.topic);
+  const years = [...new Set(all.map((f) => f.year))].sort();
+  let year = 2020 + count;
+  if (count === 7 || !years.includes(year)) year = years.length ? years[Math.floor(Math.random() * years.length)] : 2020 + Math.min(count, 6);
+  const right = shuffle(all.filter((f) => f.year === year));
+  const wrong = shuffle(all.filter((f) => f.year !== year));
+  const n = Math.max(4, Math.min(7, count + 2));
+  const nRight = Math.min(right.length, Math.max(1, Math.ceil(n / 2)));
+  const chosen = shuffle([...right.slice(0, nRight).map((f) => [f, true]), ...wrong.slice(0, n - nRight).map((f) => [f, false])]);
+  const list = chosen.map(([f, ok]) => ({
+    spec: specFor("person", { r: 72, label: "", caption: f.name, image: S.real && f.image ? f.image : null, fit: f.kind === "face" ? "cover" : "contain", fact: { year: f.year, ok } }),
+    points: ok ? 2 : -1,
+  }));
+  return { title: `${year} ${TOPICS[S.topic] || ""}`.trim(), list, call: year, right: nRight };
+}
+
 function loadout(count) {
+  if (S.mode === "pick") return pickLoadout(count);
   const year = 2020 + count;
   const list = [];
   if (S.mode === "year") {
@@ -79,8 +103,13 @@ function loadout(count) {
 
 function launch(count, from = "you") {
   count = Math.max(1, Math.min(7, count | 0));
-  const { title, list } = loadout(count);
-  const round = { id: ++game.roundNo, title, total: list.length, cut: 0, lost: 0, points: 0, done: false };
+  const { title, list, call, right } = loadout(count);
+  if (!list.length) { say(S.mode === "pick" ? "Pick the year needs the picture pack's facts (Settings, Load picture pack)." : "Nothing to throw."); return null; }
+  const round = { id: ++game.roundNo, title, total: list.length, cut: 0, lost: 0, points: 0, done: false, pick: S.mode === "pick", right: right || 0, found: 0, wrong: 0 };
+  if (round.pick) {
+    game.banners.push({ text: `Slice only ${call}`, sub: TOPICS[S.topic] || "", t: performance.now(), perfect: false, call: true });
+    if (game.banners.length > 4) game.banners.shift();
+  }
   game.rounds.add(round);
   game.stats.launched += list.length;
   const pattern = ["fan", "rise", "cross"][Math.floor(Math.random() * 3)];
@@ -115,6 +144,12 @@ function finishCheck(round) {
   round.done = true;
   game.rounds.delete(round);
   const perfect = round.cut === round.total;
+  if (round.pick) {
+    const all = round.found === round.right && !round.wrong;
+    game.banners.push({ text: `${round.title}: found ${round.found} of ${round.right}${round.wrong ? `, ${round.wrong} wrong` : all ? "  ✓ perfect" : ""}`, sub: (round.points >= 0 ? "+" : "") + round.points, t: performance.now(), perfect: all });
+    if (game.banners.length > 4) game.banners.shift();
+    return;
+  }
   game.banners.push({
     text: `${round.title}: ${round.cut} of ${round.total}${perfect ? "  ✓ all sliced" : ""}`,
     sub: `+${round.points}`,
@@ -145,6 +180,21 @@ function slice(thing, angle, blade, now) {
   game.things.splice(i, 1);
   game.things.push(...thing.cut(angle));
   let pts = thing.points;
+  const fact = thing.spec.fact;
+  if (fact) {
+    // Pick the year: no swipe bonus; the cut says which year the thing was from
+    game.score = Math.max(0, game.score + pts);
+    game.stats.cut++;
+    if (thing.round) {
+      thing.round.cut++;
+      thing.round.points += pts;
+      if (fact.ok) thing.round.found++; else thing.round.wrong++;
+      finishCheck(thing.round);
+    }
+    game.floats.push({ x: thing.x, y: thing.y, text: `${fact.year} ${fact.ok ? "✓ +2" : "✗ −1"}`, t: now, big: true, color: fact.ok ? "#7be07b" : "#ff7a7a" });
+    sparks(thing.x, thing.y, fact.ok ? "#7be07b" : "#ff7a7a");
+    return;
+  }
   blade.swipeHits = now - blade.lastHit < 380 ? blade.swipeHits + 1 : 1;
   blade.lastHit = now;
   if (blade.swipeHits >= 3) {
@@ -396,7 +446,7 @@ function draw(now) {
     ctx.globalAlpha = 1 - k;
     ctx.font = `800 ${f.big ? 40 : 30}px system-ui, sans-serif`;
     ctx.textAlign = "center";
-    ctx.fillStyle = f.big ? "#ffe27a" : "#fff";
+    ctx.fillStyle = f.color || (f.big ? "#ffe27a" : "#fff");
     ctx.strokeStyle = "rgba(0,0,0,.6)"; ctx.lineWidth = 5;
     ctx.strokeText(f.text, f.x, f.y - k * 60);
     ctx.fillText(f.text, f.x, f.y - k * 60);
@@ -421,7 +471,7 @@ function draw(now) {
     ctx.font = "800 44px system-ui, sans-serif";
     ctx.strokeStyle = "rgba(0,0,0,.65)"; ctx.lineWidth = 8;
     const y = H * 0.42 + i * 62 - (game.banners.length - 1) * 31;
-    ctx.fillStyle = b.perfect ? "#ffe27a" : "#fff";
+    ctx.fillStyle = b.call ? "#7fd1c7" : b.perfect ? "#ffe27a" : "#fff";
     ctx.strokeText(`${b.text}   ${b.sub}`, W / 2, y);
     ctx.fillText(`${b.text}   ${b.sub}`, W / 2, y);
   });
@@ -459,8 +509,9 @@ function ring(x, y, p, n, year) {
   ctx.strokeText(String(n), x, y + 19);
   ctx.fillText(String(n), x, y + 19);
   ctx.font = "700 22px system-ui, sans-serif";
-  ctx.strokeText(S.mode === "year" ? String(year) : "× " + year, x, y + 88);
-  ctx.fillText(S.mode === "year" ? String(year) : "× " + year, x, y + 88);
+  const tag = S.mode === "pick" ? (n === 7 ? "surprise year" : "pick " + year) : S.mode === "year" ? String(year) : "× " + year;
+  ctx.strokeText(tag, x, y + 88);
+  ctx.fillText(tag, x, y + 88);
 }
 
 // ---------- hotkeys and the control sheet ----------
@@ -470,6 +521,8 @@ const actions = [
   { id: "auto", label: "Autopilot", what: "lets virtual hands launch and slice by themselves", key: "a", run: () => toggle("auto", "Autopilot on", "Autopilot off") },
   { id: "throw", label: "Throw mode", what: "throws disco balls labelled with the year", key: "t", run: () => (S.mode = "throw", save(), syncUI(), "Throw mode") },
   { id: "year", label: "Year mode", what: "throws that year's president or pop star", key: "y", run: () => (S.mode = "year", save(), syncUI(), "Year mode") },
+  { id: "pick", label: "Pick the year", what: "calls a year; slice only that year's things", key: "p", run: () => (S.mode = "pick", save(), syncUI(), "Pick the year") },
+  { id: "topic", label: "Next topic", what: "Pick the year: sports, movies, memes, music, celebs", key: "o", run: () => { const k = Object.keys(TOPICS); S.topic = k[(k.indexOf(S.topic) + 1) % k.length]; save(); syncUI(); return "Topic: " + TOPICS[S.topic]; } },
   { id: "real", label: "Real people", what: "shows real people's pictures in Year mode (private party only)", key: "r", run: () => toggle("real", "Real people on", "Real people off") },
   { id: "fullscreen", label: "Full screen", what: "fills the screen with the game", key: "g", run: () => { if (document.fullscreenElement) document.exitFullscreen(); else $("wrap").requestFullscreen && $("wrap").requestFullscreen(); return "Full screen"; } },
   { id: "knobs", label: "Knobs", what: "shows and hides the whole control sheet", key: "k", run: () => toggle("knobs", "Knobs shown", "Knobs hidden") },
@@ -497,6 +550,8 @@ function syncUI() {
   document.querySelectorAll("input[name=mode]").forEach((r) => (r.checked = r.value === S.mode));
   document.querySelectorAll("input[name=who]").forEach((r) => (r.checked = r.value === S.who));
   document.querySelectorAll("input[name=stars]").forEach((r) => (r.checked = r.value === S.stars));
+  document.querySelectorAll("input[name=topic]").forEach((r) => (r.checked = r.value === S.topic));
+  $("topic").hidden = S.mode !== "pick";
   $("who").hidden = S.mode !== "year";
   $("stars").hidden = S.mode !== "year" || S.who !== "popstar";
   $("real").checked = S.real;
@@ -513,6 +568,7 @@ function syncUI() {
   $("packNote").textContent = pack.size() ? `${pack.size()} pictures from ${pack.source()}` : "No picture pack: Year mode throws silhouettes.";
 }
 document.querySelectorAll("input[name=mode]").forEach((r) => (r.onchange = () => { S.mode = r.value; save(); syncUI(); }));
+document.querySelectorAll("input[name=topic]").forEach((r) => (r.onchange = () => { S.topic = r.value; save(); syncUI(); }));
 document.querySelectorAll("input[name=who]").forEach((r) => (r.onchange = () => { S.who = r.value; save(); syncUI(); }));
 document.querySelectorAll("input[name=stars]").forEach((r) => (r.onchange = () => { S.stars = r.value; save(); syncUI(); }));
 $("real").onchange = (e) => { S.real = e.target.checked; save(); syncUI(); };
@@ -542,7 +598,8 @@ function spec() {
       { at: 12, mark: "year 4", run: () => { S.mode = "year"; syncUI(); launch(4); } },
       { at: 18, mark: "year 7", run: () => launch(7) },
       { at: 24, mark: "throw 6", run: () => { S.mode = "throw"; syncUI(); launch(6); } },
-      { at: 28, mark: "throw 7 and 2 together", run: () => { launch(7); launch(2); } },
+      { at: 26, mark: "pick 3", run: () => { S.mode = "pick"; syncUI(); launch(3); } },
+      { at: 30, mark: "throw 7 and 2 together", run: () => { S.mode = "throw"; syncUI(); launch(7); launch(2); } },
       { at: 35, mark: "throw 4", run: () => launch(4) },
     ],
     done: () => { S.auto = was.auto; S.mode = was.mode; syncUI(); },

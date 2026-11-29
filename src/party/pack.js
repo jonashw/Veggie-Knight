@@ -5,6 +5,13 @@
 //   { "2024": { "president": { "name": "Joe Biden", "src": "biden2021_original.jpg" },
 //               "popstars": [ { "name": "Kendrick Lamar", "src": "2024-1-kendrick-lamar.png" }, … ] }, … }
 //
+// A pack can also hold "facts" for the Pick the year mode, one per thing (any year, any topic):
+//
+//   "facts": [ { "year": 2023, "topic": "sports", "answer": "Chiefs", "category": "Super Bowl winner", "kind": "logo", "src": "nfl-kc.png" }, … ]
+//
+// "kind" face (a cropped face circle) fills the medallion; anything else (logo, poster, meme) is shown whole.
+// Topics used by Slice Party: sports, movies, memes, music, celebs. The same facts live in the shared year-facts.json.
+//
 // "popstars" is the year's list in rank order (the first is the year's top star); a single "popstar" entry works too.
 //
 // The page looks for private/pack.json (ignored by git) or ?pack=<folder url>, and "Load picture pack" lets a
@@ -13,10 +20,22 @@
 
 export function createPack() {
   const people = new Map(); // "2024:president" -> [{ name, image }], "2024:popstar" -> the year's list in rank order
+  const facts = []; // { year, topic, name, category, image }
   let source = "";
 
   function add(json, urlOf) {
     let n = 0;
+    for (const f of Array.isArray(json && json.facts) ? json.facts : []) {
+      if (!f || !f.year || !f.topic || !f.answer) continue;
+      const url = f.src ? urlOf(f.src) : null;
+      let image = null;
+      if (url) {
+        image = new Image();
+        image.src = url;
+      }
+      facts.push({ year: +f.year, topic: f.topic, name: f.answer, category: f.category || "", kind: f.kind || "", image });
+      n++;
+    }
     for (const [year, kinds] of Object.entries(json || {})) {
       if (!/^\d{4}$/.test(year) || !kinds || typeof kinds !== "object") continue;
       const load = (e) => {
@@ -68,8 +87,10 @@ export function createPack() {
     },
     // the year's people for a kind, in rank order (one for a president), or [] when the pack has none
     list: (year, kind) => people.get(year + ":" + kind) || [],
+    // facts for a topic ("any" for all), from every year
+    facts: (topic) => facts.filter((f) => topic === "any" || f.topic === topic),
     get: (year, kind) => (people.get(year + ":" + kind) || [null])[0],
-    size: () => [...people.values()].reduce((n, l) => n + l.length, 0),
+    size: () => [...people.values()].reduce((n, l) => n + l.length, 0) + facts.length,
     source: () => source,
   };
 }
